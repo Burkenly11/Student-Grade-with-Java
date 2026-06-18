@@ -1,0 +1,145 @@
+package library;
+import java.util.*;
+
+class StudentInfos{
+	
+	private int studentId;
+	private String fullName;
+	
+	public int getStudentId() {
+		return studentId;
+	}
+	
+	public String getFullName() {
+		return fullName;
+	}
+	
+	
+	public StudentInfos(int studentId, String fullName) {
+		this.studentId = studentId;
+		this.fullName = fullName;
+	}
+}
+
+class StudentGrade{
+	
+	private float historyGrade;
+	private float mathGrade;
+	
+	public float getHistoryGrade() {
+		return historyGrade;
+	}
+	
+	public float getMathGrade() {
+		return mathGrade;
+	}
+	
+	public StudentGrade(float historyGrade, float mathGrade) {
+		
+		this.historyGrade = historyGrade;
+		this.mathGrade = mathGrade;
+	}
+}
+
+
+class StudentComplete{
+	private StudentInfos studentInfos;
+	private StudentGrade studentGrade;
+	
+	public StudentInfos getStudentInfos() {
+		return studentInfos;
+	}
+	
+	public StudentGrade getStudentGrade() {
+		return studentGrade;
+	} 
+	public StudentComplete(StudentInfos studentInfos, StudentGrade studentGrade) {
+		this.studentInfos = studentInfos;
+		this.studentGrade = studentGrade;
+	}
+	
+}
+
+class Register {
+	
+	public ArrayList<StudentComplete> studentComplete;
+	
+	public void addStudent(StudentComplete student) {
+		studentComplete.add(student);
+	}
+	
+	public void highest(ArrayList<StudentComplete> students) {
+
+	    StudentComplete highestStudent = students.get(0);
+
+	    float highestAverage =
+	            (highestStudent.getStudentGrade().getMathGrade()
+	            + highestStudent.getStudentGrade().getHistoryGrade()) / 2;
+
+	    for (StudentComplete student : students) {
+
+	        float average =
+	                (student.getStudentGrade().getMathGrade()
+	                + student.getStudentGrade().getHistoryGrade()) / 2;
+
+	        if (average > highestAverage) {
+	            highestAverage = average;
+	            highestStudent = student;
+	        }
+	    }
+
+	    System.out.println("Top Student: " + highestStudent.getStudentInfos().getFullName());
+	    System.out.println("ID: " + highestStudent.getStudentInfos().getStudentId());
+	    System.out.println("Average: " + highestAverage);
+	}
+
+	
+	public Register (ArrayList<StudentComplete> studentComplete) {
+		this.studentComplete = studentComplete;
+	}
+}
+
+public class grade {
+
+	
+	public static void main(String[] args) {
+		
+		Scanner scanner = new Scanner(System.in);
+		
+		ArrayList<StudentComplete> studentcomplete = new ArrayList<>();
+		
+		int choice;
+		do {
+
+			System.out.println("Student ID");
+			int studentId = scanner.nextInt();
+			
+			System.out.println("Student Full Name");
+			String studentFullName = scanner.nextLine();
+			
+			scanner.nextLine(); 
+			
+			System.out.println("Student History Grade");
+			float historyG = scanner.nextFloat();
+			
+			System.out.println("Student Math Grade");
+			float mathG = scanner.nextFloat();
+		    scanner.nextLine();
+		
+			StudentInfos studentInfos = new StudentInfos(studentId,studentFullName);
+			StudentGrade studentGrade = new StudentGrade(historyG,mathG);
+			StudentComplete studentComplete = new StudentComplete(studentInfos,studentGrade);
+			studentcomplete.add(studentComplete);
+			Register register = new Register(studentcomplete);
+		
+			register.highest(studentcomplete);
+			
+			 System.out.println("Enter 0 to stop, 1 to continue:");
+			    choice = scanner.nextInt();
+		} while(choice !=0);
+		
+		
+
+	}
+
+}
